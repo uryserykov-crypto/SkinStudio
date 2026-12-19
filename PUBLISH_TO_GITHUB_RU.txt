@@ -1,0 +1,14 @@
+БЫСТРЫЙ ПУТЬ К ТЕСТИРОВАНИЮ
+
+1. Создай пустой репозиторий на github.com (не добавляй README).
+2. Установи GitHub Desktop и войди в аккаунт.
+3. File -> Add local repository -> выбери распакованную папку Skin Studio.
+4. Если предложит создать репозиторий — согласись.
+5. Нажми Publish repository.
+6. На GitHub открой Actions -> Skin Studio Forge 1.16.5 build -> Run workflow.
+7. При успехе скачай артефакт SkinStudio-Forge-1.16.5.
+
+Если сборка упадёт, workflow прикрепит SkinStudio-build-diagnostics.zip.
+Пришли его сюда — в нём будет журнал для исправления ошибки.
+
+JAR пока не собран и запуск в Minecraft не подтверждён.

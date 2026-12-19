@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="SkinStudio-offline-checks" default="smoke-test" basedir=".">
+    <property name="offline.build.dir" location="build/offline-checks" />
+
+    <target name="clean">
+        <delete dir="${offline.build.dir}" />
+    </target>
+
+    <target name="compile">
+        <mkdir dir="${offline.build.dir}" />
+        <javac destdir="${offline.build.dir}" encoding="UTF-8" source="1.8" target="1.8"
+               includeantruntime="false" debug="true">
+            <src path="src/main/java/ru/skinstudio/editor" />
+            <src path="src/main/java/ru/skinstudio/mob" />
+            <src path="src/test/java" />
+        </javac>
+    </target>
+
+    <target name="smoke-test" depends="compile">
+        <java classname="ru.skinstudio.tools.SmokeTestRunner" fork="true"
+              failonerror="true" dir="${basedir}">
+            <jvmarg value="-Djava.awt.headless=true" />
+            <classpath>
+                <pathelement location="${offline.build.dir}" />
+            </classpath>
+        </java>
+    </target>
+
+    <target name="help">
+        <echo>Run: ant -f build-offline.xml clean smoke-test</echo>
+        <echo>This compiles/tests standalone code only; it does NOT build the Forge mod JAR.</echo>
+    </target>
+</project>
